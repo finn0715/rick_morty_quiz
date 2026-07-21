@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MULTIVERSE WHO?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="quiz-shell">
+      <h1 class="sr-only">Rick and Morty 캐릭터 퀴즈</h1>
+      <header class="quiz-header">
+        <a class="brand" href="/" aria-label="MULTIVERSE WHO? 처음으로">MULTIVERSE <strong>WHO?</strong></a>
+        <div class="scoreboard">
+          <p>점수 <strong id="score">0</strong></p>
+          <p>최고 <strong id="highScore">0</strong></p>
+          <p aria-label="남은 기회"><span id="lives">♥♥♥</span></p>
+        </div>
+      </header>
+
+      <section class="quiz-card" aria-labelledby="questionText">
+        <div class="portal-frame"><img id="characterImage" alt="" /></div>
+        <p class="prompt" id="questionText">이 캐릭터의 이름은?</p>
+        <div class="answer-grid" id="answers" aria-label="이름 선택지"></div>
+        <p id="loadingStatus" aria-live="polite"></p>
+      </section>
+
+      <button id="startBtn" class="primary-action">차원 이동 시작</button>
+
+      <section id="gameOver" class="game-over" hidden role="dialog" aria-modal="true" aria-labelledby="gameOverTitle">
+        <h1 id="gameOverTitle">차원 붕괴!</h1>
+        <p>최종 점수 <strong id="finalScore">0</strong></p>
+        <button id="restartBtn" class="primary-action">다시 도전하기</button>
+      </section>
+
+      <p id="gameStatus" class="sr-only" aria-live="assertive"></p>
+    </main>
+    <script src="game.js"></script>
+  </body>
+</html>
